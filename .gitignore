@@ -1,0 +1,47 @@
+# ==========================================
+# CodeIgniter 4
+# ==========================================
+/vendor/
+/writable/cache/*
+!/writable/cache/index.html
+/writable/logs/*
+!/writable/logs/index.html
+/writable/session/*
+!/writable/session/index.html
+/writable/debugbar/*
+!/writable/debugbar/index.html
+/writable/uploads/*
+!/writable/uploads/index.html
+
+# Ambiente e chaves sensíveis
+.env
+*.pem
+*.key
+
+# Build / frontend (caso use npm/vite/webpack)
+/node_modules/
+/public/build/
+/public/assets/dist/
+
+# ==========================================
+# Visual Studio Code
+# ==========================================
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+!.vscode/*.code-snippets
+*.code-workspace
+
+# ==========================================
+# Sistema Operacional & Temporários
+# ==========================================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+*.swp
+*~
