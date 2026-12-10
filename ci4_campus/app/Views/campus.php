@@ -225,16 +225,15 @@
       </div>
       <nav id="campus-nav" aria-label="Navegação principal">
         <a class="nav-link" href="#inicio" aria-current="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Início</a>
-        <a class="nav-link" href="#agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5 2 2 4-4"/></svg>Sala de Espera</a>
         <div class="nav-group">
           <a class="nav-link" href="#espacos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M7 21V3h10v18m-5-8h2"/></svg>Espaços do Campus</a>
           <ul class="nav-spaces" aria-label="Espaços do Campus">
-            <li><a class="nav-link" href="#auditorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Sala de Reuniões</a></li>
-            <li><a class="nav-link" href="#biblioteca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg>Biblioteca de Conteúdos</a></li>
-            <li><a class="nav-link" href="#laboratorio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6m-5 0v7l-6 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-9V2M7 16h10"/></svg>Laboratório de Soluções</a></li>
+            <li><a class="nav-link" href="<?= base_url('sala-reunioes') ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Sala de Reuniões</a></li>
+            <li><a class="nav-link" href="https://emmemais.com.br/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg>Biblioteca de Conteúdos</a></li>
+            <li><a class="nav-link" href="<?= base_url('laboratorio-solucoes') ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6m-5 0v7l-6 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-9V2M7 16h10"/></svg>Laboratório de Soluções</a></li>
             <li><a class="nav-link" href="#sala-de-aula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5m4-2v7"/></svg>Sala de Formação</a></li>
             <li><a class="nav-link" href="#emme-ia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></svg>Assistente mIA</a></li>
-            <li><a class="nav-link" href="#emme-comunica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg>APP Campus</a></li>
+            <li><a class="nav-link" href="https://compliance-myth-bruce-dramatically.trycloudflare.com/?layout=celular" target="_blank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg>APP Campus</a></li>
           </ul>
         </div>
         <a class="nav-link" href="#materiais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg>Materiais e vídeos</a>
@@ -269,7 +268,16 @@
                 <span class="room-name">Sala de Reuniões</span>
                 <span class="room-description">Lives e encontros sobre produtos e gestão escolar</span>
               </summary>
-              <div class="room-body"><p>Consulte a programação, o formato e as orientações de cada encontro.</p><a class="text-link" href="#agenda">Consultar agenda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+              <div class="room-body"><p>Consulte a programação, o formato e as orientações de cada encontro.</p>
+                <a class="text-link" href="<?= base_url('sala-reunioes') ?>">
+                  Acessar sala de reuniões
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                      stroke-width="1.65" stroke-linecap="round"
+                      stroke-linejoin="round" aria-hidden="true">
+                      <path d="M4 12h15m-6-6 6 6-6 6"/>
+                  </svg>
+                </a>  
+              </div>
             </details>
             <details class="room" id="biblioteca">
               <summary class="room-face">
@@ -285,7 +293,12 @@
                 <span class="room-name">Laboratório de Soluções</span>
                 <span class="room-description">Conheça na prática Profs, Plurall e Red1000</span>
               </summary>
-              <div class="room-body"><p>A demonstração das soluções faz parte da jornada de atendimento da sua escola.</p><a class="text-link" href="Campus-SOMOS-Ficha-de-Cadastro.html">Abrir ficha de cadastro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+              <div class="room-body">
+                <p>A demonstração das soluções faz parte da jornada de atendimento da sua escola.</p>
+                <a class="text-link" href="<?= base_url('laboratorio-solucoes') ?>">
+                  Abrir ficha de cadastro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+                </a>
+              </div>
             </details>
             <details class="room" id="sala-de-aula">
               <summary class="room-face">
@@ -303,20 +316,26 @@
               </summary>
               <div class="room-body"><p>O atendimento pela assistente virtual será disponibilizado quando a integração estiver ativa.</p></div>
             </details>
-            <!-- <article class="room" id="canal-escola">
-              <div class="room-face">
-                <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M6 11h6m-6 3h3m3 4v3m-4 0h8"/></svg></span>
-                <span class="room-name">Canal Escola</span>
-                <span class="room-description">Informações da escola em um só lugar para famílias, colaboradores e gestores.</span>
-              </div>
-            </article> -->
-            <article class="room" id="emme-comunica">
-              <div class="room-face">
-                <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg></span>
+            <details class="room" id="emme-comunica">
+              <summary class="room-face">
+                <span class="symbol">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/>
+                  </svg>
+                </span>
                 <span class="room-name">APP Campus</span>
                 <span class="room-description">Aplicativo de avisos e recados. Baixe na App Store ou no Google Play.</span>
+              </summary>
+              <div class="room-body">
+                <p>Acesse o aplicativo Campus pelo seu dispositivo.</p>
+                <a class="text-link" href="https://compliance-myth-bruce-dramatically.trycloudflare.com/?layout=celular" target="_blank" rel="noopener noreferrer">
+                  Acessar APP Campus
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12h15m-6-6 6 6-6 6"/>
+                  </svg>
+                </a>
               </div>
-            </article>
+            </details>
           </div>
         </section>
         <section class="section" id="materiais" aria-labelledby="materiais-title">
