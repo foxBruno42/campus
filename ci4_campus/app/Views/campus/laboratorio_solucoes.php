@@ -164,40 +164,48 @@
         <section class="solutions" aria-labelledby="solucoes-title">
           <h2 id="solucoes-title">Soluções para sua escola</h2>
           <div class="grid">
-            <article class="solution">
-              <span class="symbol" aria-hidden="true">P</span>
-              <h3>PROFS</h3>
-              <p>Formação continuada para professores e gestores de escolas parceiras.</p>
-              <ul>
-                <li>Cursos on-line de atualização</li>
-                <li>Temas voltados à prática pedagógica</li>
-                <li>Certificação nos cursos</li>
-              </ul>
-              <a href="https://www.somoseducacao.com.br/profs">Conhecer o PROFS <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="solution">
-              <span class="symbol" aria-hidden="true">Pl</span>
-              <h3>Plurall</h3>
-              <p>Ambiente digital de ensino e aprendizagem para a comunidade escolar.</p>
-              <ul>
-                <li>Materiais didáticos digitais</li>
-                <li>Atividades, exercícios e avaliações</li>
-                <li>Relatórios de desempenho</li>
-              </ul>
-              <a href="https://www.somoseducacao.com.br/plurall">Conhecer o Plurall <span aria-hidden="true">↗</span></a>
-            </article>
-            <article class="solution">
-              <span class="symbol" aria-hidden="true">R</span>
-              <h3>Red1000</h3>
-              <p>Plataforma de prática e correção de redações, com devolutivas que orientam a reescrita.</p>
-              <ul>
-                <li>Produções digitadas ou manuscritas</li>
-                <li>Comentários e marcações no texto</li>
-                <li>Acompanhamento da evolução da escrita</li>
-              </ul>
-              <a href="https://ajuda.plurall.net/hc/pt-br/articles/35438644389275-O-que-%C3%A9-a-Reda%C3%A7%C3%A3o-Nota-1000">Conhecer a Red1000 <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
+  <article class="solution">
+    <span class="symbol" aria-hidden="true" style="display: inline-flex; width: fit-content; padding: 6px 12px; background: var(--tone);">
+      <img src="<?= base_url('assets/images/logo-profs.png') ?>" alt="PROFS" style="height: 26px; width: auto; object-fit: contain; display: block;">
+    </span>
+    <h3>PROFS</h3>
+    <p>Formação continuada para professores e gestores de escolas parceiras.</p>
+    <ul>
+      <li>Cursos on-line de atualização</li>
+      <li>Temas voltados à prática pedagógica</li>
+      <li>Certificação nos cursos</li>
+    </ul>
+    <a href="https://www.somoseducacao.com.br/profs">Conhecer o PROFS <span aria-hidden="true">↗</span></a>
+  </article>
+
+  <article class="solution">
+    <span class="symbol" aria-hidden="true" style="display: inline-flex; width: fit-content; padding: 6px 12px;">
+      <img src="https://www.plurall.net/images/plurall-brand.svg" alt="Plurall" style="height: 24px; width: auto; object-fit: contain; display: block;">
+    </span>
+    <h3>Plurall</h3>
+    <p>Ambiente digital de ensino e aprendizagem para a comunidade escolar.</p>
+    <ul>
+      <li>Materiais didáticos digitais</li>
+      <li>Atividades, exercícios e avaliações</li>
+      <li>Relatórios de desempenho</li>
+    </ul>
+    <a href="https://www.somoseducacao.com.br/plurall">Conhecer o Plurall <span aria-hidden="true">↗</span></a>
+  </article>
+
+  <article class="solution">
+    <span class="symbol" aria-hidden="true" style="display: inline-flex; width: fit-content; padding: 6px 12px;">
+      <img src="<?= base_url('assets/images/red1000-logo-toolbar.png') ?>" alt="Red1000" style="height: 24px; width: auto; object-fit: contain; display: block;">
+    </span>
+    <h3>Red1000</h3>
+    <p>Plataforma de prática e correção de redações, com devolutivas que orientam a reescrita.</p>
+    <ul>
+      <li>Produções digitadas ou manuscritas</li>
+      <li>Comentários e marcações no texto</li>
+      <li>Acompanhamento da evolução da escrita</li>
+    </ul>
+    <a href="https://ajuda.plurall.net/hc/pt-br/articles/35438644389275-O-que-%C3%A9-a-Reda%C3%A7%C3%A3o-Nota-1000">Conhecer a Red1000 <span aria-hidden="true">↗</span></a>
+  </article>
+</div>
         </section>
         <a class="return" href="Campus-SOMOS-Painel.html#espacos"><span aria-hidden="true">←</span> Voltar aos Espaços do Campus</a>
       </main>
