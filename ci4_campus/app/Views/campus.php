@@ -262,39 +262,46 @@
         <section class="section" id="espacos" aria-labelledby="espacos-title">
           <div class="section-head"><h2 id="espacos-title">Espaços do Campus</h2></div>
           <div class="room-grid">
-            <details class="room" id="auditorio">
+           <details class="room" id="auditorio">
               <summary class="room-face">
-                <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></span>
-                <span class="room-name">Sala de Reuniões</span>
-                <span class="room-description">Lives e encontros sobre produtos e gestão escolar</span>
+                <span class="symbol">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="3"/>
+                    <path d="m10 9 5 3-5 3z"/>
+                  </svg>
+                </span>
+                <span class="room-name">Auditório Somos</span>
+                <span class="room-description">Lives, podcasts e palestras para toda a comunidade escolar.</span>
               </summary>
-              <div class="room-body"><p>Consulte a programação, o formato e as orientações de cada encontro.</p>
+              <div class="room-body">
+                <p>Conteúdos de gestão escolar, sobre as soluções da Somos e temas relevantes da educação para os pais de alunos da sua escola.</p>
                 <a class="text-link" href="<?= base_url('sala-reunioes') ?>">
                   Acessar sala de reuniões
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                      stroke-width="1.65" stroke-linecap="round"
-                      stroke-linejoin="round" aria-hidden="true">
-                      <path d="M4 12h15m-6-6 6 6-6 6"/>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 12h15m-6-6 6 6-6 6"/>
                   </svg>
-                </a>  
+                </a>
               </div>
             </details>
             <details class="room" id="biblioteca">
               <summary class="room-face">
                 <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg></span>
-                <span class="room-name">Biblioteca de Conteúdos</span>
-                <span class="room-description">Peças de campanha, vídeos e manuais para a comunicação escolar.</span>
+                <span class="room-name">Portal EMME+</span>
+                <span class="room-description">Peças de campanha, vídeos e estratégias para o relacionamento com toda a comunidade escolar.</span>
               </summary>
-              <div class="room-body"><p>Acesse os materiais de divulgação na Sala de Espera ou consulte os vídeos de assessoria.</p><a class="text-link" href="https://emmemais.com.br/" target="_blank">Ver materiais e vídeos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+              <div class="room-body">
+                <p>Aqui é onde sua escola tem acesso aos materiais apresentados nos eventos da Somos Educação.</p>
+                <a class="text-link" href="https://emmemais.com.br/" target="_blank">Ver materiais e vídeos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+              </div>
             </details>
             <details class="room" id="laboratorio">
               <summary class="room-face">
                 <span class="symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6m-5 0v7l-6 9a2 2 0 0 0 1.7 3h12.6a2 2 0 0 0 1.7-3l-6-9V2M7 16h10"/></svg></span>
-                <span class="room-name">Laboratório de Soluções</span>
-                <span class="room-description">Conheça na prática Profs, Plurall e Red1000</span>
+                <span class="room-name">Soluções Somos Educação</span>
+                <span class="room-description">Faça a degustação das nossas soluções e conheça os diferenciais e benefícios que elas irão trazer para sua escola.</span>
               </summary>
               <div class="room-body">
-                <p>A demonstração das soluções faz parte da jornada de atendimento da sua escola.</p>
+                <p>A demonstração das soluções faz parte da jornada de atendimento e é importante para a decisão da escola.</p>
                 <a class="text-link" href="<?= base_url('laboratorio-solucoes') ?>">
                   Abrir ficha de cadastro <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
                 </a>
