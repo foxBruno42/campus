@@ -117,3 +117,5 @@ if (! defined('EXIT__AUTO_MIN')) {
 if (! defined('EXIT__AUTO_MAX')) {
     define('EXIT__AUTO_MAX', 125); // highest automatically-assigned error code
 }
+
+defined('APP_NAME') || define('APP_NAME', 'UNIVERSO_EMME_PLUS');

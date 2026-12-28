@@ -1,7 +1,139 @@
 <?php
+
 namespace App\Controllers;
-class Login extends BaseController {
-    public function index() {
+
+use App\Models\LoginModel;
+
+class Login extends BaseController
+{
+    protected LoginModel $loginModel;
+
+    public function __construct()
+    {
+        $this->loginModel = new LoginModel();
+    }
+
+    public function index()
+    {
+        if (session()->get('isLoggedIn')) {
+            return redirect()->to(base_url('campus'));
+        }
+
         return view('login');
+    }
+
+    public function autenticar(?string $tk = null)
+    {
+        $usuario = trim((string) ($this->request->getPost('email') ?? $this->request->getPost('usuario') ?? ''));
+        $senha   = (string) ($this->request->getPost('password') ?? $this->request->getPost('senha') ?? '');
+        $cnpj    = $this->request->getPost('cnpj');
+
+        if (! $tk && ($usuario === '' || $senha === '')) {
+            return redirect()->to(base_url('login'))
+                ->withInput()
+                ->with('error', 'Informe seu e-mail e senha.');
+        }
+
+        // 1) Tenta autenticar pela tabela `escolas`
+        $escolas = $this->loginModel->buscarEscolas($tk, $usuario, $senha, $cnpj);
+
+        if (! empty($escolas)) {
+            $primeira = $escolas[0];
+
+            // Filtra apenas os registros ativos
+            $ativas = array_values(array_filter($escolas, static fn($e) => $e->ativo !== 'N'));
+
+            if (empty($ativas)) {
+                $this->logLogin($primeira->usuario, 'FALHA', (int) $primeira->id, 'Escola inativa');
+                return redirect()->to(base_url('login'))
+                    ->with('error', 'Houve um problema ao logar, favor entre em contato pelo chat abaixo!');
+            }
+
+            // Verifica se existem CNPJs diferentes para o mesmo login
+            $cnpjsUnicos = array_unique(array_column($ativas, 'cnpj'));
+            if (count($cnpjsUnicos) > 1) {
+                return view('informaCnpj', [
+                    'usuario' => $usuario,
+                    'senha'   => $senha,
+                ]);
+            }
+
+            // Mesmo CNPJ: coleta todos os sistemas (sis) sem duplicar
+            $sistemas = array_values(array_unique(array_column($ativas, 'sis')));
+
+            $this->iniciarSessao($ativas[0], false, 1, $sistemas);
+            $this->logLogin($ativas[0]->usuario, 'SUCESSO', (int) $ativas[0]->id, $tk ? 'Login via token' : 'Login padrão');
+
+            return redirect()->to(base_url('campus'));
+        }
+
+        // 2) Se não achou em `escolas`, tenta em `perfis`
+        $perfil = $this->loginModel->buscarPerfil($tk, $usuario, $senha);
+
+        if ($perfil) {
+            if (isset($perfil->ativo) && $perfil->ativo === 'N') {
+                $this->logLogin($perfil->usuario, 'FALHA', (int) $perfil->id, 'Escola inativa (perfil)');
+                return redirect()->to(base_url('login'))
+                    ->with('error', 'Houve um problema ao logar, favor entre em contato pelo chat abaixo!');
+            }
+
+            $this->iniciarSessao($perfil, $perfil->idGestor, $perfil->tipo);
+            $this->logLogin($perfil->usuario, 'SUCESSO', (int) $perfil->id, $tk ? 'Login perfil via token' : 'Login perfil');
+
+            return redirect()->to(base_url('campus'));
+        }
+
+        // 3) Falha geral
+        $this->logLogin($usuario ?: null, 'FALHA', null, $tk ? 'Token inválido' : 'Usuário ou senha inválido');
+
+        return redirect()->to(base_url('login'))
+            ->withInput()
+            ->with('error', 'Usuário ou senha inválido!');
+    }
+
+    private function iniciarSessao(object $esc, $idGestor, $gestor, array $sistemas = []): void
+    {
+        if (empty($sistemas) && ! empty($esc->sis)) {
+            $sistemas = [$esc->sis];
+        }
+
+        session()->set([
+            'isLoggedIn'                => true,
+            APP_NAME . '_id'            => $esc->id,
+            APP_NAME . '_cod'           => $esc->cod,
+            APP_NAME . '_sis'           => $esc->sis,
+            APP_NAME . '_sistemas'      => $sistemas,
+            APP_NAME . '_host'          => $esc->host,
+            APP_NAME . '_tipo'          => $esc->escFunc,
+            APP_NAME . '_fantasia'      => $esc->fantasia ?? '',
+            APP_NAME . '_ponto'         => $esc->ponto_mkts,
+            APP_NAME . '_ficha'         => $esc->ficha_inicial,
+            APP_NAME . '_termo'         => $esc->termo,
+            APP_NAME . '_adesao'        => $esc->adesao,
+            APP_NAME . '_map'           => $esc->map,
+            APP_NAME . '_escola_estuda' => $esc->escola_estuda,
+            APP_NAME . '_primeiroAcesso'=> $esc->primeiroAcesso,
+            APP_NAME . '_idGestor'      => $idGestor,
+            APP_NAME . '_gestor'        => $gestor,
+            APP_NAME . '_contratos'     => $esc->contratos,
+        ]);
+    }
+
+    private function logLogin(?string $usuario, string $status, ?int $idEsc = null, ?string $motivo = null): void
+    {
+        $this->loginModel->registrarLogLogin(
+            $usuario,
+            $status,
+            $idEsc,
+            $motivo,
+            $this->request->getIPAddress(),
+            (string) $this->request->getUserAgent()
+        );
+    }
+
+    public function sair()
+    {
+        session()->destroy();
+        return redirect()->to(base_url('login'));
     }
 }

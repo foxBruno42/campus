@@ -1,0 +1,143 @@
+/* =====================================================================
+   TOKENS DE IDENTIDADE & TEMAS
+   ===================================================================== */
+:root {
+  color-scheme: dark;
+
+  /* Paleta Campus Somos */
+  --somos-pink: #f84391;
+  --somos-ink: #22151d;
+  --somos-deep: #1d111a;
+  --somos-paper: #fffbfd;
+  --somos-soft: #604d58;
+
+  /* Paleta Universo EMME+ */
+  --emme-blue: #0038a8;
+  --emme-purple: #6b1cff;
+  --emme-magenta: #ff12d1;
+  --emme-yellow: #ffb800;
+  --emme-ink: #1a1033;
+  --emme-paper: #faf8ff;
+  --emme-gradient: linear-gradient(135deg, #0038a8 0%, #6b1cff 55%, #ff12d1 100%);
+
+  /* Ponte de unificação */
+  --bridge-gradient: linear-gradient(95deg, #f84391 0%, #6b1cff 52%, #0038a8 100%);
+
+  /* Tipografia */
+  --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Tokens semânticos padrão (Unificado) */
+  --brand-primary: var(--somos-pink);
+  --brand-secondary: var(--emme-purple);
+  --brand-accent: var(--emme-yellow);
+  --brand-bg: var(--somos-deep);
+  --brand-text: var(--somos-paper);
+  --brand-muted: rgba(255, 251, 253, 0.72);
+  --brand-btn-bg: var(--bridge-gradient);
+}
+
+/* Tema exclusivo: Campus Somos */
+[data-theme="somos"] {
+  --brand-primary: var(--somos-pink);
+  --brand-secondary: #ff9bc6;
+  --brand-accent: var(--somos-pink);
+  --brand-bg: var(--somos-deep);
+  --brand-text: var(--somos-paper);
+  --brand-muted: rgba(255, 251, 253, 0.78);
+  --brand-btn-bg: var(--somos-pink);
+}
+
+/* Tema exclusivo: Universo EMME+ */
+[data-theme="emme"] {
+  --brand-primary: var(--emme-purple);
+  --brand-secondary: var(--emme-magenta);
+  --brand-accent: var(--emme-yellow);
+  --brand-bg: var(--emme-ink);
+  --brand-text: var(--emme-paper);
+  --brand-muted: rgba(250, 248, 255, 0.85);
+  --brand-btn-bg: var(--emme-gradient);
+}
+
+/* =====================================================================
+   RESET & BASE
+   ===================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: var(--font-body);
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =====================================================================
+   UTILITÁRIOS DE MARCA & TOAST GLOBAL
+   ===================================================================== */
+.dot-somos,
+.dot-emme {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-somos { background: var(--somos-pink); }
+.dot-emme  { background: var(--emme-purple); }
+
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pill-somos {
+  background: rgba(248, 67, 145, 0.14);
+  border: 1px solid rgba(248, 67, 145, 0.38);
+  color: #ff9bc6;
+}
+
+.pill-emme {
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #fff;
+}
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.25rem;
+  border-radius: 0.85rem;
+  background: rgba(20, 15, 26, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 500;
+  box-shadow: 0 18px 40px -10px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast.error   { border-color: rgba(248, 67, 145, 0.65); }
+.toast.success { border-color: rgba(52, 211, 153, 0.65); }
