@@ -1,0 +1,229 @@
+/* -------------------------------------------------------------------------- */
+/* EMME MAIS — VITRINE (CAPAS 2:3 ESTILO HOTMART/STREAMING) + MÉTRICAS        */
+/* -------------------------------------------------------------------------- */
+.em-hero {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 20px;
+	padding: 24px 28px;
+	margin-bottom: 24px;
+	border-radius: 24px;
+	color: #fff;
+	border: 1px solid rgba(255, 185, 0, .30);
+	background:
+		radial-gradient(ellipse at 92% 10%, rgba(255, 18, 209, .34), transparent 52%),
+		linear-gradient(135deg, #6d23fa 0%, #340c96 60%, #1a1033 100%);
+	box-shadow: 0 14px 34px rgba(26, 16, 51, .16);
+}
+.em-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 4px 11px;
+	margin-bottom: 10px;
+	border-radius: 999px;
+	background: rgba(255, 185, 0, .18);
+	border: 1px solid rgba(255, 185, 0, .40);
+	color: #ffb900;
+	font-size: 9px;
+	font-weight: 800;
+	letter-spacing: .9px;
+	text-transform: uppercase;
+}
+.em-hero h1 { font: 800 22px/1.2 Manrope, sans-serif; letter-spacing: -.5px; margin-bottom: 5px; }
+.em-hero p { font-size: 12px; color: rgba(255, 255, 255, .80); max-width: 600px; }
+
+.em-kpis { display: flex; gap: 12px; flex-shrink: 0; }
+.em-kpi {
+	min-width: 112px;
+	padding: 12px 14px;
+	border-radius: 14px;
+	background: rgba(255, 255, 255, .10);
+	border: 1px solid rgba(255, 255, 255, .16);
+	text-align: center;
+}
+.em-kpi strong { display: block; font: 800 20px/1 Manrope, sans-serif; color: #ffb900; }
+.em-kpi span { display: block; margin-top: 4px; font-size: 9.5px; color: rgba(255, 255, 255, .78); font-weight: 600; }
+
+/* Barra rápida de abas / filtros */
+.em-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	margin-bottom: 22px;
+	flex-wrap: wrap;
+}
+.em-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.em-tab {
+	padding: 8px 14px;
+	border-radius: 999px;
+	border: 1px solid var(--line);
+	background: #fff;
+	color: var(--muted);
+	font-size: 11.5px;
+	font-weight: 700;
+	transition: .2s;
+}
+.em-tab:hover { border-color: var(--emme-purple); color: var(--emme-purple); }
+.em-tab.active {
+	background: var(--emme-purple);
+	border-color: var(--emme-purple);
+	color: #fff;
+	box-shadow: 0 6px 14px rgba(107, 28, 255, .24);
+}
+.em-search {
+	position: relative;
+	min-width: 240px;
+}
+.em-search i {
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	color: var(--muted);
+	font-size: 12px;
+}
+.em-search input {
+	width: 100%;
+	height: 38px;
+	padding: 0 12px 0 34px;
+	border-radius: 12px;
+	border: 1px solid var(--line);
+	background: #fff;
+	color: var(--emme-ink);
+	font: 500 12px "DM Sans", sans-serif;
+	outline: none;
+	transition: border-color .2s;
+}
+.em-search input:focus { border-color: var(--emme-purple); }
+
+/* Prateleiras de capas verticais (2:3) */
+.em-shelf { margin-bottom: 30px; }
+.em-shelf-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	margin-bottom: 14px;
+}
+.em-shelf-title { display: flex; align-items: center; gap: 10px; flex: 1; }
+.em-shelf-bar {
+	width: 5px;
+	height: 22px;
+	border-radius: 999px;
+	background: var(--emme-gradient);
+	flex-shrink: 0;
+}
+.em-shelf-title h2 { font: 800 18px/1.2 Manrope, sans-serif; color: var(--emme-ink); white-space: nowrap; }
+.em-shelf-line { flex: 1; height: 1.5px; background: linear-gradient(90deg, #d6ccef 0%, transparent 100%); }
+.em-shelf-nav { display: flex; gap: 6px; }
+.em-nav-btn {
+	width: 30px;
+	height: 30px;
+	border-radius: 50%;
+	border: 1px solid var(--line);
+	background: #fff;
+	color: var(--emme-ink);
+	display: grid;
+	place-items: center;
+	font-size: 11px;
+	transition: .2s;
+}
+.em-nav-btn:hover { background: var(--emme-purple); border-color: var(--emme-purple); color: #fff; }
+
+.em-row {
+	display: grid;
+	grid-auto-flow: column;
+	grid-auto-columns: calc(18.5% - 12px);
+	gap: 14px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scroll-behavior: smooth;
+	padding-bottom: 8px;
+	scrollbar-width: none;
+}
+.em-row::-webkit-scrollbar { display: none; }
+
+.em-poster {
+	scroll-snap-align: start;
+	position: relative;
+	aspect-ratio: 2 / 3;
+	border-radius: 16px;
+	overflow: hidden;
+	background: #1a1033;
+	border: 1px solid var(--line);
+	box-shadow: 0 8px 20px rgba(26, 16, 51, .08);
+	cursor: pointer;
+	transition: transform .24s ease, box-shadow .24s ease, border-color .24s ease;
+}
+.em-poster:hover {
+	transform: translateY(-5px);
+	border-color: rgba(107, 28, 255, .45);
+	box-shadow: 0 16px 32px rgba(26, 16, 51, .16);
+}
+.em-poster img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s; }
+.em-poster:hover img { transform: scale(1.05); }
+
+.em-poster-overlay {
+	position: absolute;
+	inset: 0;
+	padding: 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: flex-end;
+	background: linear-gradient(transparent 38%, rgba(20, 12, 42, .92));
+	color: #fff;
+}
+.em-poster-tag {
+	align-self: flex-start;
+	padding: 3px 8px;
+	border-radius: 6px;
+	background: rgba(255, 185, 0, .92);
+	color: #1a1033;
+	font-size: 8.5px;
+	font-weight: 800;
+	letter-spacing: .4px;
+	text-transform: uppercase;
+	margin-bottom: 6px;
+}
+.em-poster-title { font: 800 13px/1.25 Manrope, sans-serif; color: #fff; }
+.em-poster-meta { font-size: 9.5px; color: rgba(255, 255, 255, .78); margin-top: 4px; }
+
+/* Barra de progresso para "Continuar assistindo" */
+.em-progress {
+	height: 4px;
+	width: 100%;
+	margin-top: 8px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, .24);
+	overflow: hidden;
+}
+.em-progress span { display: block; height: 100%; background: #ffb900; border-radius: 999px; }
+
+/* Área reservada de métricas e comparativos */
+.em-metrics-grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 16px;
+	margin-top: 10px;
+}
+.em-metric-card {
+	padding: 18px 20px;
+	border-radius: 18px;
+	background: #fff;
+	border: 1px solid var(--line);
+	box-shadow: 0 6px 18px rgba(26, 16, 51, .05);
+}
+.em-metric-card h3 { font: 800 13px Manrope, sans-serif; color: var(--emme-ink); margin-bottom: 4px; }
+.em-metric-card p { font-size: 11px; color: var(--muted); }
+.em-metric-value { font: 800 26px/1.2 Manrope, sans-serif; color: var(--emme-purple); margin: 10px 0 4px; }
+
+@media (max-width: 1200px) { .em-row { grid-auto-columns: calc(25% - 11px); } }
+@media (max-width: 900px) {
+	.em-hero { flex-direction: column; align-items: flex-start; }
+	.em-row { grid-auto-columns: calc(33.333% - 10px); }
+	.em-metrics-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) { .em-row { grid-auto-columns: 62%; } }

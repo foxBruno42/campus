@@ -4,6 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#2b0c22">
+  <link rel="icon" type="image/png" href="<?= base_url('assets/images/favicon.ico') ?>">
+	<link rel="apple-touch-icon" href="<?= base_url('assets/images/favicon.ico') ?>">
   <meta name="description" content="Painel Campus SOMOS com eventos, materiais de divulgação, vídeos de assessoria e espaços para sua escola.">
   <title>Painel | Campus SOMOS</title>
   <style>
@@ -238,6 +240,7 @@
         </div>
         <a class="nav-link" href="#materiais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v15M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3z"/></svg>Materiais e vídeos</a>
         <a class="nav-link" href="#passaporte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg>Passaporte SOMOS</a>
+        <a class="nav-link" href="<?= base_url('logout') ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Sair</a>
       </nav>
     </aside>
     <div class="content">

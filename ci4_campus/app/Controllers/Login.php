@@ -1,29 +1,25 @@
 <?php
-
 namespace App\Controllers;
-
 use App\Models\LoginModel;
-
-class Login extends BaseController
-{
+class Login extends BaseController {
     protected LoginModel $loginModel;
-
-    public function __construct()
-    {
+    public function __construct() {
         $this->loginModel = new LoginModel();
     }
 
-    public function index()
-    {
+    public function index() {
         if (session()->get('isLoggedIn')) {
-            return redirect()->to(base_url('campus'));
+            $sessao = (object) [
+                'id'               => session()->get(APP_NAME.'_id'),
+                'is_evento'        => session()->get(APP_NAME.'_is_evento'),
+                'acessou_universo' => session()->get(APP_NAME.'_acessou_universo'),
+            ];
+            return $this->redirecionarPosLogin($sessao);
         }
-
         return view('login');
     }
 
-    public function autenticar(?string $tk = null)
-    {
+    public function autenticar(?string $tk = null) {
         $usuario = trim((string) ($this->request->getPost('email') ?? $this->request->getPost('usuario') ?? ''));
         $senha   = (string) ($this->request->getPost('password') ?? $this->request->getPost('senha') ?? '');
         $cnpj    = $this->request->getPost('cnpj');
@@ -64,7 +60,7 @@ class Login extends BaseController
             $this->iniciarSessao($ativas[0], false, 1, $sistemas);
             $this->logLogin($ativas[0]->usuario, 'SUCESSO', (int) $ativas[0]->id, $tk ? 'Login via token' : 'Login padrão');
 
-            return redirect()->to(base_url('campus'));
+            return $this->redirecionarPosLogin($ativas[0]);
         }
 
         // 2) Se não achou em `escolas`, tenta em `perfis`
@@ -76,11 +72,9 @@ class Login extends BaseController
                 return redirect()->to(base_url('login'))
                     ->with('error', 'Houve um problema ao logar, favor entre em contato pelo chat abaixo!');
             }
-
             $this->iniciarSessao($perfil, $perfil->idGestor, $perfil->tipo);
             $this->logLogin($perfil->usuario, 'SUCESSO', (int) $perfil->id, $tk ? 'Login perfil via token' : 'Login perfil');
-
-            return redirect()->to(base_url('campus'));
+            return $this->redirecionarPosLogin($perfil);
         }
 
         // 3) Falha geral
@@ -91,36 +85,35 @@ class Login extends BaseController
             ->with('error', 'Usuário ou senha inválido!');
     }
 
-    private function iniciarSessao(object $esc, $idGestor, $gestor, array $sistemas = []): void
-    {
+    private function iniciarSessao(object $esc, $idGestor, $gestor, array $sistemas = []): void {
         if (empty($sistemas) && ! empty($esc->sis)) {
             $sistemas = [$esc->sis];
         }
-
         session()->set([
             'isLoggedIn'                => true,
-            APP_NAME . '_id'            => $esc->id,
-            APP_NAME . '_cod'           => $esc->cod,
-            APP_NAME . '_sis'           => $esc->sis,
-            APP_NAME . '_sistemas'      => $sistemas,
-            APP_NAME . '_host'          => $esc->host,
-            APP_NAME . '_tipo'          => $esc->escFunc,
-            APP_NAME . '_fantasia'      => $esc->fantasia ?? '',
-            APP_NAME . '_ponto'         => $esc->ponto_mkts,
-            APP_NAME . '_ficha'         => $esc->ficha_inicial,
-            APP_NAME . '_termo'         => $esc->termo,
-            APP_NAME . '_adesao'        => $esc->adesao,
-            APP_NAME . '_map'           => $esc->map,
-            APP_NAME . '_escola_estuda' => $esc->escola_estuda,
-            APP_NAME . '_primeiroAcesso'=> $esc->primeiroAcesso,
-            APP_NAME . '_idGestor'      => $idGestor,
-            APP_NAME . '_gestor'        => $gestor,
-            APP_NAME . '_contratos'     => $esc->contratos,
+            APP_NAME.'_id'            => $esc->id,
+            APP_NAME.'_cod'           => $esc->cod,
+            APP_NAME.'_sis'           => $esc->sis,
+            APP_NAME.'_sistemas'      => $sistemas,
+            APP_NAME.'_host'          => $esc->host,
+            APP_NAME.'_tipo'          => $esc->escFunc,
+            APP_NAME.'_fantasia'      => $esc->fantasia ?? '',
+            APP_NAME.'_ponto'         => $esc->ponto_mkts,
+            APP_NAME.'_ficha'         => $esc->ficha_inicial,
+            APP_NAME.'_termo'         => $esc->termo,
+            APP_NAME.'_adesao'        => $esc->adesao,
+            APP_NAME.'_map'           => $esc->map,
+            APP_NAME.'_escola_estuda' => $esc->escola_estuda,
+            APP_NAME.'_primeiroAcesso'=> $esc->primeiroAcesso,
+            APP_NAME.'_idGestor'      => $idGestor,
+            APP_NAME.'_gestor'        => $gestor,
+            APP_NAME.'_contratos'     => $esc->contratos,
+            APP_NAME.'_is_evento'        => (int) ($esc->is_evento ?? 0),
+            APP_NAME.'_acessou_universo' => (int) ($esc->acessou_universo ?? 0),
         ]);
     }
 
-    private function logLogin(?string $usuario, string $status, ?int $idEsc = null, ?string $motivo = null): void
-    {
+    private function logLogin(?string $usuario, string $status, ?int $idEsc = null, ?string $motivo = null): void {
         $this->loginModel->registrarLogLogin(
             $usuario,
             $status,
@@ -131,9 +124,25 @@ class Login extends BaseController
         );
     }
 
-    public function sair()
-    {
+    public function sair() {
         session()->destroy();
         return redirect()->to(base_url('login'));
+    }
+
+    private function redirecionarPosLogin(object $esc) {
+        $isEvento        = (int) ($esc->is_evento ?? 0);
+        $acessouUniverso = (int) ($esc->acessou_universo ?? 0);
+        // Usuário novo vindo do evento -> sempre cai no campus
+        if ($isEvento === 1) {
+            return redirect()->to(base_url('campus'));
+        }
+        // Usuário antigo no 1º acesso -> vai pro campus e já marca para os próximos caírem no universo
+        if ($acessouUniverso === 0) {
+            $this->loginModel->marcarAcessoUniverso((int) $esc->id);
+            session()->set(APP_NAME . '_acessou_universo', 1);
+            return redirect()->to(base_url('campus'));
+        }
+        // Usuário antigo que já acessou o universo antes -> vai direto pro universo
+        return redirect()->to(base_url('universo-emme'));
     }
 }

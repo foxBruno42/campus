@@ -22,3 +22,12 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
     $routes->get('sala-espera', 'Evento::sala_espera');
     $routes->get('matricula', 'Evento::matricula');
 });
+
+$routes->group('universo-emme', ['filter' => 'auth'], static function ($routes) {
+    $routes->get('/', 'UniversoEmme::index');
+    $routes->get('trilhas', 'UniversoEmme::trilhas');
+    $routes->get('studio-ia', 'UniversoEmme::studioIa');
+    $routes->get('mplay', 'Mplay::index');
+    $routes->post('mplay/view', 'Mplay::registrarView');
+    $routes->get('emme-mais', 'EmmeMais::index');
+});
