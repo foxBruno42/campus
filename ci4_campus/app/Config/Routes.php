@@ -26,8 +26,19 @@ $routes->group('', ['filter' => 'auth'], static function ($routes) {
 $routes->group('universo-emme', ['filter' => 'auth'], static function ($routes) {
     $routes->get('/', 'UniversoEmme::index');
     $routes->get('trilhas', 'UniversoEmme::trilhas');
+    $routes->get('trilhas/(:segment)', 'UniversoEmme::trilhas/$1');
     $routes->get('studio-ia', 'UniversoEmme::studioIa');
     $routes->get('mplay', 'Mplay::index');
     $routes->post('mplay/view', 'Mplay::registrarView');
     $routes->get('emme-mais', 'EmmeMais::index');
+
+    // Kit e downloads
+    $routes->get('kit/(:num)', 'UniversoEmme::kit/$1');
+    $routes->post('kit/baixar', 'UniversoEmme::baixarPeca');
+    $routes->post('kit/baixar-tudo', 'UniversoEmme::baixarTudo');
+
+    // Personalização de peças
+    $routes->get('personalizacao/(:num)', 'Personalizacao::peca/$1');
+    $routes->post('personalizacao/salvar', 'Personalizacao::salvar');
+    $routes->get('personalizacao/proxy-img', 'Personalizacao::proxyImg');
 });

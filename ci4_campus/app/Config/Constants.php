@@ -119,3 +119,4 @@ if (! defined('EXIT__AUTO_MAX')) {
 }
 
 defined('APP_NAME') || define('APP_NAME', 'UNIVERSO_EMME_PLUS');
+defined('HOSTADMIN') || define('HOSTADMIN', 'https://somos.emmedrive.com.br/');

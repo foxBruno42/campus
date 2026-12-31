@@ -30,6 +30,6 @@
 			</div>
 			<i class="fa-solid fa-gear"></i>
 		</div>
-		<a class="nav-link logout" href="<?= base_url('login/sair') ?>"><i class="fa-solid fa-right-from-bracket"></i><span>Sair</span></a>
+		<a class="nav-link logout" href="<?= base_url('logout') ?>"><i class="fa-solid fa-right-from-bracket"></i><span>Sair</span></a>
 	</div>
 </aside>

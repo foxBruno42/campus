@@ -1,0 +1,356 @@
+.pers-page {
+	display: flex;
+	flex-direction: column;
+	gap: 16px;
+	max-width: 1400px;
+	margin: 0 auto;
+	padding-bottom: 32px;
+}
+
+.pers-topbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	background: #140f24;
+	border: 1px solid rgba(255, 255, 255, .1);
+	border-radius: 16px;
+	padding: 14px 20px;
+}
+
+.pers-topbar-left {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+
+.pers-back-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 14px;
+	border-radius: 10px;
+	background: rgba(255, 255, 255, .07);
+	color: #fff;
+	text-decoration: none;
+	font-size: 13px;
+	font-weight: 600;
+	transition: .18s ease;
+}
+
+.pers-back-btn:hover {
+	background: rgba(255, 255, 255, .14);
+	color: #fff;
+}
+
+.pers-title-wrap h1 {
+	margin: 0;
+	font: 700 18px/1.2 Manrope, sans-serif;
+	color: #fff;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.pers-title-wrap span {
+	font-size: 12px;
+	color: rgba(255, 255, 255, .6);
+}
+
+.pers-topbar-actions {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+/* WORKSPACE */
+.pers-workspace {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 320px;
+	gap: 18px;
+	align-items: start;
+}
+
+.pers-stage-card {
+	background: #0d0919;
+	border: 1px solid rgba(255, 255, 255, .1);
+	border-radius: 18px;
+	padding: 20px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-height: 540px;
+	position: relative;
+	overflow: hidden;
+}
+
+.pers-canvas-wrap {
+	box-shadow: 0 18px 50px rgba(0, 0, 0, .55);
+	border-radius: 6px;
+	overflow: hidden;
+	background: #1a142d;
+}
+
+.pers-stage-hint {
+	margin-top: 12px;
+	font-size: 12px;
+	color: rgba(255, 255, 255, .5);
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+/* SIDEBAR DIREITA */
+.pers-panel {
+	background: #140f24;
+	border: 1px solid rgba(255, 255, 255, .1);
+	border-radius: 18px;
+	padding: 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 18px;
+	color: #fff;
+}
+
+.pers-section-title {
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: rgba(255, 255, 255, .5);
+	margin: 0 0 10px;
+}
+
+.pers-add-grid {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.pers-tool-btn {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 11px 14px;
+	border-radius: 12px;
+	border: 1px solid rgba(255, 255, 255, .1);
+	background: rgba(255, 255, 255, .04);
+	color: #fff;
+	font-size: 13.5px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: .18s ease;
+	text-align: left;
+}
+
+.pers-tool-btn:hover:not(:disabled) {
+	background: rgba(245, 158, 11, .16);
+	border-color: rgba(245, 158, 11, .5);
+}
+
+.pers-tool-btn:disabled {
+	opacity: .42;
+	cursor: not-allowed;
+}
+
+.pers-tool-btn i {
+	width: 18px;
+	text-align: center;
+	color: #f59e0b;
+}
+
+.pers-logo-warning {
+	font-size: 12px;
+	line-height: 1.4;
+	color: #fbbf24;
+	background: rgba(245, 158, 11, .1);
+	border: 1px solid rgba(245, 158, 11, .25);
+	border-radius: 10px;
+	padding: 10px 12px;
+	margin-top: 6px;
+}
+
+/* PROPRIEDADES */
+.pers-props-box {
+	border-top: 1px solid rgba(255, 255, 255, .09);
+	padding-top: 16px;
+	display: none;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.pers-props-box.is-open {
+	display: flex;
+}
+
+.pers-field label {
+	display: block;
+	font-size: 12px;
+	color: rgba(255, 255, 255, .7);
+	margin-bottom: 6px;
+}
+
+.pers-input,
+.pers-select {
+	width: 100%;
+	background: #0d0919;
+	border: 1px solid rgba(255, 255, 255, .14);
+	border-radius: 10px;
+	padding: 8px 10px;
+	color: #fff;
+	font-size: 13px;
+}
+
+.pers-row {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+.pers-btn-group {
+	display: flex;
+	gap: 6px;
+}
+
+.pers-mini-btn {
+	flex: 1;
+	padding: 8px;
+	border-radius: 9px;
+	border: 1px solid rgba(255, 255, 255, .12);
+	background: rgba(255, 255, 255, .05);
+	color: #fff;
+	font-size: 13px;
+	cursor: pointer;
+	transition: .15s ease;
+}
+
+.pers-mini-btn:hover {
+	background: rgba(255, 255, 255, .12);
+}
+
+.pers-mini-btn.is-active {
+	background: #f59e0b;
+	border-color: #f59e0b;
+	color: #140f24;
+	font-weight: 700;
+}
+
+.pers-mini-btn.is-danger:hover {
+	background: rgba(239, 68, 68, .22);
+	border-color: rgba(239, 68, 68, .6);
+	color: #fca5a5;
+}
+
+.pers-color-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.pers-color-row input[type="color"] {
+	width: 38px;
+	height: 34px;
+	border: none;
+	border-radius: 8px;
+	background: transparent;
+	cursor: pointer;
+	padding: 0;
+}
+
+.pers-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 10px 18px;
+	border-radius: 12px;
+	border: none;
+	font-size: 13.5px;
+	font-weight: 700;
+	cursor: pointer;
+	transition: .18s ease;
+	text-decoration: none;
+}
+
+.pers-btn.is-primary {
+	background: #f59e0b;
+	color: #140f24;
+}
+
+.pers-btn.is-primary:hover {
+	background: #fbbf24;
+}
+
+.pers-btn.is-ghost {
+	background: rgba(255, 255, 255, .08);
+	color: #fff;
+}
+
+.pers-btn.is-ghost:hover {
+	background: rgba(255, 255, 255, .16);
+}
+
+/* MODAL SALVAR */
+.pers-modal {
+	position: fixed;
+	inset: 0;
+	z-index: 10000;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+	background: rgba(13, 9, 25, .75);
+	backdrop-filter: blur(6px);
+}
+
+.pers-modal.is-open {
+	display: flex;
+}
+
+.pers-modal-box {
+	width: 100%;
+	max-width: 420px;
+	background: #140f24;
+	border: 1px solid rgba(255, 255, 255, .14);
+	border-radius: 20px;
+	padding: 24px;
+	color: #fff;
+	box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+}
+
+.pers-modal-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 16px;
+}
+
+.pers-modal-head h3 {
+	margin: 0;
+	font: 700 17px/1.3 Manrope, sans-serif;
+}
+
+.pers-modal-close {
+	background: none;
+	border: none;
+	color: rgba(255, 255, 255, .6);
+	font-size: 18px;
+	cursor: pointer;
+}
+
+.pers-modal-footer {
+	display: flex;
+	justify-content: flex-end;
+	gap: 10px;
+	margin-top: 20px;
+}
+
+@media (max-width: 980px) {
+	.pers-workspace {
+		grid-template-columns: 1fr;
+	}
+}

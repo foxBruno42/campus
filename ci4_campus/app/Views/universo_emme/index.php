@@ -141,43 +141,96 @@
 				<span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
 			</div>
 		</a>
-		<!-- 5. TRILHAS & CONTEÚDOS (CARROSSEL) -->
-		<article class="card card-trilhas" id="trilhas">
-			<div class="card-body">
-				<div class="card-top">
-					<span class="pill"><i class="fa-solid fa-photo-film"></i> Biblioteca de mídia</span>
-					<span class="card-kicker">04 / CONTEÚDO</span>
-				</div>
-				<h3>Trilhas & conteúdos</h3>
-				<p>Explore fotos, vídeos e materiais oficiais da campanha direto no carrossel.</p>
-				<div class="mini-carousel" data-carousel="trilhas">
-					<div class="carousel-controls">
-						<button type="button" class="carousel-btn" data-prev aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
-						<button type="button" class="carousel-btn" data-next aria-label="Próximo"><i class="fa-solid fa-chevron-right"></i></button>
+		<!-- 5. TRILHAS & CONTEÚDOS (CARROSSEL POR SELO) -->
+		<?php
+		$selos      = $selos ?? [];
+		$totalSelos = count($selos);
+		$primeiro   = $selos[0] ?? (object) [
+			'sis'       => 'EMME',
+			'nome'      => 'Trilhas & conteúdos',
+			'slug'      => '',
+			'cor'       => '#5c19e0',
+			'cor_texto' => '#ffffff',
+		];
+		?>
+		<article
+			class="card card-trilhas <?= $totalSelos > 1 ? 'has-carousel' : 'is-single' ?>"
+			id="trilhas"
+			data-autoplay="5000"
+			style="--selo-cor: <?= esc($primeiro->cor, 'attr') ?>; --selo-texto: <?= esc($primeiro->cor_texto, 'attr') ?>;"
+		>
+			<div class="trilhas-slides">
+				<?php if ($totalSelos > 0): ?>
+					<?php foreach ($selos as $i => $selo): ?>
+						<a
+							class="trilhas-slide <?= $i === 0 ? 'is-active' : '' ?>"
+							href="<?= base_url('universo-emme/trilhas/' . $selo->slug) ?>"
+							data-cor="<?= esc($selo->cor, 'attr') ?>"
+							data-texto="<?= esc($selo->cor_texto, 'attr') ?>"
+						>
+							<div class="card-body">
+								<div class="card-top">
+									<span class="pill"><i class="fa-solid fa-photo-film"></i> Trilhas &amp; conteúdos</span>
+									<span class="card-kicker"><?= ($i + 1) ?> / <?= $totalSelos ?></span>
+								</div>
+
+								<div class="trilhas-hero">
+									<div class="trilhas-logo-box">
+										<img
+											src="<?= base_url('assets/universo_emme/img/selos/' . $selo->slug . '.png') ?>"
+											alt="<?= esc($selo->nome, 'attr') ?>"
+											loading="lazy"
+										>
+									</div>
+									<div class="trilhas-hero-copy">
+										<h3><?= esc($selo->nome) ?></h3>
+										<p>Campanhas, materiais e trilhas exclusivas do sistema.</p>
+									</div>
+								</div>
+							</div>
+
+							<div class="card-footer">
+								<span>Explorar <?= esc($selo->nome) ?></span>
+								<span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
+							</div>
+						</a>
+					<?php endforeach; ?>
+				<?php else: ?>
+					<div class="trilhas-slide is-active">
+						<div class="card-body">
+							<div class="card-top">
+								<span class="pill"><i class="fa-solid fa-photo-film"></i> Trilhas &amp; conteúdos</span>
+							</div>
+							<div class="trilhas-hero">
+								<div class="trilhas-hero-copy">
+									<h3>Nenhum selo disponível</h3>
+									<p>Em breve os materiais do seu sistema estarão liberados aqui.</p>
+								</div>
+							</div>
+						</div>
 					</div>
-					<div class="mini-carousel-track">
-						<div class="mini-slide">
-							<img src="https://somos.emmedrive.com.br/assets/arquivos/portais/57a40fa1d9e02ccd93a89ebc430a2dfe.png" alt="Campanha 2027">
-							<div class="mini-slide-overlay"><strong>Campanha 2027</strong><span>Peças oficiais para captação</span></div>
-						</div>
-						<div class="mini-slide">
-							<img src="https://somos.emmedrive.com.br/assets/arquivos/portais/a15e477681512f03c0be39cc5652572c.png" alt="Campanha Alunos">
-							<div class="mini-slide-overlay"><strong>Campanha Alunos</strong><span>Conteúdos voltados às famílias</span></div>
-						</div>
-						<div class="mini-slide">
-							<img src="https://somos.emmedrive.com.br/assets/arquivos/portais/79f22fcb1c3af728e4fa6b9536ef2337.jpg" alt="Catálogo">
-							<div class="mini-slide-overlay"><strong>Catálogo Oficial</strong><span>Acervo completo de mídia</span></div>
-						</div>
+				<?php endif; ?>
+			</div>
+			<?php if ($totalSelos > 1): ?>
+				<div class="trilhas-controls" aria-label="Navegação de selos">
+					<button type="button" class="trilhas-btn" data-dir="-1" aria-label="Selo anterior">
+						<i class="fa-solid fa-chevron-left"></i>
+					</button>
+					<div class="trilhas-dots">
+						<?php foreach ($selos as $i => $selo): ?>
+							<button
+								type="button"
+								class="trilhas-dot <?= $i === 0 ? 'is-active' : '' ?>"
+								data-index="<?= $i ?>"
+								aria-label="Ir para <?= esc($selo->nome, 'attr') ?>"
+							></button>
+						<?php endforeach; ?>
 					</div>
-					<div class="carousel-dots"></div>
+					<button type="button" class="trilhas-btn" data-dir="1" aria-label="Próximo selo">
+						<i class="fa-solid fa-chevron-right"></i>
+					</button>
 				</div>
-			</div>
-			<div class="card-footer">
-				<a class="footer-link" href="#trilhas" onclick="notify('Biblioteca de mídia selecionada.'); return false;">
-					<span>Explorar mais de 120 peças</span>
-					<span class="arrow"><i class="fa-solid fa-arrow-right"></i></span>
-				</a>
-			</div>
+			<?php endif; ?>
 		</article>
 		<!-- 6. SOLUÇÕES COMPLEMENTARES (CARROSSEL) -->
 		<article class="card card-sol" id="solucoes">

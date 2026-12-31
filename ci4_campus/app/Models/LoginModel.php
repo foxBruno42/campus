@@ -51,4 +51,39 @@ class LoginModel extends Model {
             ->where('id', $idEsc)
             ->update(['acessou_universo' => 1]);
     }
-}
+
+    public function getPacotesPorEscola(int $idEsc): array {
+        $hoje = date('Y-m-d');
+        $rows = $this->db->table('pacote_escola')
+            ->select('idPct, tipo')
+            ->where('idEsc', $idEsc)
+            ->where('ativo', 1)
+            ->where('inicio <=', $hoje)
+            ->where('fim >=', $hoje)
+            ->orderBy('idPct', 'ASC')
+            ->get()
+            ->getResult();
+        $pctAcesso = [1, 5];
+        $tipo      = 'G';
+        if (! empty($rows)) {
+            foreach ($rows as $p) {
+                if ($p->tipo === 'C') {
+                    $tipo = 'C';
+                }
+                $pctAcesso[] = (int) $p->idPct;
+            }
+        } else {
+            $this->db->table('pacote_escola')
+                ->where('idEsc', $idEsc)
+                ->update(['ativo' => 0]);
+            $this->db->table('pacote_escola')->insert([
+                'idEsc'  => $idEsc,
+                'idPct'  => 1,
+                'inicio' => $hoje,
+                'fim'    => date('Y-m-d', strtotime('+365 days')),
+                'tipo'   => 'P',
+                'ativo'  => 1,
+            ]);
+        }
+        return ['pct'=>array_values(array_unique($pctAcesso)),'tipo'=>$tipo];
+ }}
